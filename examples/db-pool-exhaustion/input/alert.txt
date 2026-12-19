@@ -1,0 +1,11 @@
+[Opsgenie] P2 OPENED 2026-12-02 10:31:40 UTC
+Service: card-auth-api
+Alert: http_5xx_ratio > 5% for 3m (current 38.2%)
+Tags: prod, eu-west, team-cards
+Runbook: https://wiki.example.internal/runbooks/card-auth-5xx
+---
+[Opsgenie] P4 OPENED 2026-12-02 10:26:12 UTC
+Service: pg-cards-primary
+Alert: autovacuum running > 5m on table card_txn
+---
+[Opsgenie] P2 CLOSED 2026-12-02 11:12:03 UTC  card-auth-api http_5xx_ratio back under 1%

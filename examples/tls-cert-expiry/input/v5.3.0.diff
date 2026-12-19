@@ -1,0 +1,11 @@
+diff --git a/pom.xml b/pom.xml
+@@ -88,6 +88,11 @@
++    <dependency>
++      <groupId>net.logstash.logback</groupId>
++      <artifactId>logstash-logback-encoder</artifactId>
++      <version>8.1</version>
++    </dependency>
+diff --git a/src/main/resources/logback-spring.xml b/src/main/resources/logback-spring.xml
+@@ -3,7 +3,7 @@
+-    <encoder><pattern>%d %level [%thread] %logger : %msg%n</pattern></encoder>
++    <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>

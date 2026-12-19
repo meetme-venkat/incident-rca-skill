@@ -1,0 +1,10 @@
+# Change log, prod, 2026-12-02 (UTC). Thornbury Credit Union (fictional).
+# Source: deploy pipeline + config-repo merges + vendor status emails
+2026-12-02 08:55:10  ledger-export         v7.0.3 -> v7.0.4  rolled out (ok)
+2026-12-02 10:02:44  config-repo           merge !4127 "INS-88 stop statement timeouts on slow months" (card-auth-api, prod)
+2026-12-02 10:05:01  card-auth-api         /actuator/refresh on 8/8 pods (config reload, no restart)
+2026-12-02 10:24:30  notification-service  v3.0.9 -> v3.1.0  rolled out 4/4 pods (ok)
+2026-12-02 10:25:00  vendor status         DocVault (statement document store) "Degraded performance, EU region" (posted 10:41)
+2026-12-02 11:04:52  config-repo           revert !4127 (card-auth-api, prod)
+2026-12-02 11:05:20  card-auth-api         /actuator/refresh on 8/8 pods
+2026-12-02 11:18:00  vendor status         DocVault "Resolved"

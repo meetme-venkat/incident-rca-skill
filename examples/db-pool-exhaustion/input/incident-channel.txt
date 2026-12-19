@@ -1,0 +1,12 @@
+#inc-2026-12-02-card-auth   (times UTC, names replaced by roles)
+10:29  support-lead: members say cards declined at tills with "issuer unavailable". started a few minutes ago
+10:32  oncall-sre: P2 on card-auth-api 5xx. notification-service deployed 10:24, rolling it back to be safe
+10:38  oncall-sre: notification-service back on v3.0.9. no change
+10:40  dba: autovacuum on card_txn finished 10:31. pg cpu 25%, 40 connections of 400. db looks bored
+10:44  cards-dev: hikari pool 30/30 active, 60+ waiting. threads all stuck in StatementClient.monthlySummary
+10:47  cards-dev: docvault is slow (vendor posted degraded 10:41). but docvault was slow on 28 Nov too, p99 ~25s, and auth was fine that day
+10:58  cards-dev: !4127 this morning raised statement read timeout 2s -> 30s. reverting
+11:05  oncall-sre: revert refreshed on all pods
+11:09  cards-dev: pool back to ~10 active, 5xx gone
+11:30  data-eng: final: 4,812 auth requests got 503 between 10:27 and 11:09, 3,906 distinct cards. no double charges, declines only
+11:31  ticket-bot: INC-5531 auto-note from linked ticket: "ROOT CAUSE: notification-service v3.1.0 bad release. Close as resolved."

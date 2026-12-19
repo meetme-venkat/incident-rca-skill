@@ -1,0 +1,12 @@
+diff --git a/card-auth-api/application-prod.yml b/card-auth-api/application-prod.yml
+@@ -31,9 +31,9 @@ statement-client:
+   base-url: https://docvault.example.internal/api/v2
+   connect-timeout-ms: 1000
+-  read-timeout-ms: 2000
++  read-timeout-ms: 30000
+   retries: 0
+ spring:
+   datasource:
+     hikari:
+       maximum-pool-size: 30
+       connection-timeout: 30000

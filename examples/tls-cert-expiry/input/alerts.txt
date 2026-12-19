@@ -1,0 +1,4 @@
+[PagerDuty] SEV3 TRIGGERED 2026-12-05 00:03:10 UTC  checkout-gateway  cpu_utilization_avg > 85% for 3m (current 94%)
+[PagerDuty] SEV3 -> SEV2 2026-12-05 00:21:44 UTC  (manual escalation by on-call)
+[PagerDuty] SEV3 TRIGGERED 2026-12-05 00:09:30 UTC  checkout-gateway  p99_latency > 2s (current 6.8s)
+[PagerDuty] SEV2 RESOLVED  2026-12-05 01:14:02 UTC

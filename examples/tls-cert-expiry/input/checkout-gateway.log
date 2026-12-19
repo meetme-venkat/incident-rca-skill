@@ -1,0 +1,14 @@
+# merged from pods gw-1 and gw-2 (each line stamped by its own host clock)
+2026-12-04T23:58:12.004Z gw-1 INFO  c.l.checkout.FxQuoteClient : quote ok pair=GBP/EUR durationMs=41
+2026-12-05T00:00:00.212Z gw-1 ERROR c.l.checkout.FxQuoteClient : quote failed pair=GBP/USD javax.net.ssl.SSLHandshakeException: PKIX path validation failed: java.security.cert.CertificateExpiredException: NotAfter: Sat Dec 05 00:00:00 UTC 2026
+2026-12-05T00:00:00.215Z gw-1 WARN  c.l.checkout.FxQuoteClient : retrying immediately (attempt 2 of 5)
+2026-12-05T00:00:00.231Z gw-1 WARN  c.l.checkout.FxQuoteClient : retrying immediately (attempt 3 of 5)
+2026-12-05T00:00:00.248Z gw-1 ERROR c.l.checkout.CheckoutService : checkout failed order=ord_****5512 currency=USD reason=FX_QUOTE_UNAVAILABLE
+2026-12-05T00:00:41.090Z gw-2 ERROR c.l.checkout.FxQuoteClient : quote failed pair=EUR/GBP javax.net.ssl.SSLHandshakeException: PKIX path validation failed: java.security.cert.CertificateExpiredException: NotAfter: Sat Dec 05 00:00:00 UTC 2026
+2026-12-05T00:00:44.500Z gw-2 INFO  c.l.checkout.CheckoutService : checkout ok order=ord_****7730 currency=GBP (domestic, no fx)
+2026-12-05T00:02:30.000Z gw-1 INFO  c.l.checkout.Metrics : handshakes/s to fx-quote-service = 2,940 (normal ~60)
+2026-12-05T00:05:12.410Z gw-1 WARN  o.s.b.a.jvm.GcLogger : GC pause (G1 Young) 95ms
+2026-12-05T00:12:45.000Z gw-1 INFO  c.l.checkout.Metrics : handshakes/s to fx-quote-service = 5,610 (pods=12)
+2026-12-05T00:31:40.100Z gw-3 ERROR c.l.checkout.FxQuoteClient : quote failed pair=GBP/USD javax.net.ssl.SSLHandshakeException: PKIX path validation failed: java.security.cert.CertificateExpiredException: NotAfter: Sat Dec 05 00:00:00 UTC 2026
+2026-12-05T01:12:30.700Z gw-4 INFO  c.l.checkout.FxQuoteClient : quote ok pair=GBP/USD durationMs=44
+# chronyd on gw-2, 2026-12-05 00:15: "System clock wrong by 41.06 seconds, adjustment started" (gw-2 was ahead)

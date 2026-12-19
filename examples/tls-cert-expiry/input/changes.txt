@@ -1,0 +1,6 @@
+# Changes, prod. Larkspur Payments (fictional). Times UTC.
+2026-12-04 23:40:05  checkout-gateway  v5.2.7 -> v5.3.0  rolled out 6/6 pods (ok)   "PAY-902 switch logging to structured JSON"
+2026-12-05 00:12:30  checkout-gateway  HPA scaled 6 -> 12 pods (manual override by on-call)
+2026-12-05 00:31:00  checkout-gateway  v5.3.0 -> v5.2.7  ROLLBACK (by on-call)
+2026-12-05 01:08:40  fx-quote-service  server certificate replaced (manual, ticket SEC-2290)
+2026-12-05 01:11:55  checkout-gateway  rolling restart 12/12 pods

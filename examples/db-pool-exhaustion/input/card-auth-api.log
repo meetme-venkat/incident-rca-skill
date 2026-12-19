@@ -1,0 +1,18 @@
+2026-12-02T10:05:01.880Z INFO  [pod-3] o.s.c.e.event.RefreshEventListener : Refresh keys changed: [statement-client.read-timeout-ms]
+2026-12-02T10:14:22.101Z INFO  [pod-5] c.t.cards.AuthorizationService : auth approved token=tok_****8812 amountMinor=4599 durationMs=212
+2026-12-02T10:22:09.517Z WARN  [pod-1] o.h.engine.jdbc.spi.SqlExceptionHelper : SQL Warning Code: 0, SQLState: 00000 (autovacuum notice)
+2026-12-02T10:25:40.002Z INFO  [pod-2] c.t.cards.StatementClient : GET /summary account=****3301 status=200 durationMs=8412
+2026-12-02T10:26:03.441Z INFO  [pod-2] c.t.cards.StatementClient : GET /summary account=****9024 status=200 durationMs=11760
+2026-12-02T10:26:58.300Z INFO  [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool : HikariPool-1 - Pool stats (total=30, active=30, idle=0, waiting=57)
+2026-12-02T10:27:05.913Z WARN  [pod-2] o.h.engine.jdbc.spi.SqlExceptionHelper : SQL Error: 0, SQLState: null
+2026-12-02T10:27:05.913Z ERROR [pod-2] o.h.engine.jdbc.spi.SqlExceptionHelper : HikariPool-1 - Connection is not available, request timed out after 30000ms (total=30, active=30, idle=0, waiting=61)
+2026-12-02T10:27:05.920Z ERROR [pod-2] c.t.cards.AuthController : auth failed token=tok_****1170 -> 503 ISSUER_UNAVAILABLE
+2026-12-02T10:27:31.006Z WARN  [pod-6] o.s.b.a.jvm.GcLogger : GC pause (G1 Evacuation Pause) 212ms
+2026-12-02T10:29:12.554Z INFO  [pod-4] c.t.cards.StatementClient : GET /summary account=****5528 status=200 durationMs=24991
+2026-12-02T10:33:40.118Z ERROR [pod-7] c.t.cards.AuthController : auth failed token=tok_****0043 -> 503 ISSUER_UNAVAILABLE
+2026-12-02T10:41:15.006Z INFO  [pod-1] c.t.notify.Client : notification-service responded 200 in 38ms
+2026-12-02T10:52:44.771Z ERROR [pod-1] c.t.cards.StatementClient : GET /summary account=****7781 failed: java.net.SocketTimeoutException: Read timed out (30000 ms)
+2026-12-02T11:05:20.640Z INFO  [pod-3] o.s.c.e.event.RefreshEventListener : Refresh keys changed: [statement-client.read-timeout-ms]
+2026-12-02T11:06:02.093Z ERROR [pod-1] c.t.cards.StatementClient : GET /summary account=****6210 failed: java.net.SocketTimeoutException: Read timed out (2000 ms)
+2026-12-02T11:06:02.100Z INFO  [pod-1] c.t.cards.AuthorizationService : auth approved token=tok_****6210 amountMinor=1250 durationMs=2104 (summary unavailable, sent without spend line)
+2026-12-02T11:09:30.000Z INFO  [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool : HikariPool-1 - Pool stats (total=30, active=9, idle=21, waiting=0)
