@@ -1,0 +1,6 @@
+[PagerDuty] SEV2 TRIGGERED 2026-11-12 15:12:04 UTC
+Service: ledger-reconciliation
+Alert: recon_mismatch_count > 0 for 2 consecutive runs
+Details: Run 2026-11-12T15:10Z found 11,500 ledger postings with no matching unique transfer.
+         Run 2026-11-12T15:00Z found 10,500.
+Runbook: https://wiki.example.internal/runbooks/recon-mismatch

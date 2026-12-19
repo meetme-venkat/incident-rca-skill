@@ -1,0 +1,12 @@
+#inc-2026-11-12-recon   (times UTC, names replaced by roles)
+14:52  support-lead: 6 customers on the phone saying their salary transfer to savings left twice. Anything known?
+15:12  pagerduty: SEV2 recon_mismatch_count > 0 (ledger-reconciliation)
+15:14  oncall-sre: error rate on posting-consumer is flat 0%. dashboards green. looking at DB
+15:16  oncall-sre: hikari fine, 7-8 active of 20. not the DB
+15:17  payments-dev: consumer lag is 39k and rising since 14:00. rebalances every couple of minutes
+15:18  payments-dev: v2.14.0 went out 13:46 with the fraud-score call + max-poll-records 500. rolling back
+15:20  oncall-sre: rollback started
+15:25  oncall-sre: v2.13.2 on all pods. rebalances stopped
+15:31  payments-dev: lag 0. no new duplicates since 15:19
+15:58  data-eng: recon query final: 12,000 duplicate postings (24 batches of 500, one per evicted batch), 11,212 accounts, total 4,183,920.50 GBP posted twice. 214 accounts went negative because of it
+18:05  payments-dev: reversal script done, all 12,000 duplicates reversed, recon clean. overdraft fees auto-charged on the 214 negative accounts refunded

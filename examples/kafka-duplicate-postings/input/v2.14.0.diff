@@ -1,0 +1,23 @@
+diff --git a/src/main/resources/application.yml b/src/main/resources/application.yml
+@@ -14,7 +14,7 @@ spring:
+     consumer:
+       group-id: posting-consumer
+       enable-auto-commit: false
+-      max-poll-records: 100
++      max-poll-records: 500
+       properties:
+         max.poll.interval.ms: 300000
+diff --git a/src/main/java/com/fernhill/posting/TransferListener.java b/src/main/java/com/fernhill/posting/TransferListener.java
+@@ -41,12 +41,15 @@ public class TransferListener {
+     @KafkaListener(topics = "transfers.v1", batch = "true")
+     public void onBatch(List<ConsumerRecord<String, TransferEvent>> records, Acknowledgment ack) {
+         for (ConsumerRecord<String, TransferEvent> rec : records) {
+             TransferEvent ev = rec.value();
++            // FRD-311: enrich every posting with a fraud score before it hits the ledger
++            FraudScore score = fraudClient.score(ev);          // synchronous HTTP call
++            ev = ev.withFraudScore(score.value());
+             ledgerRepository.insertPosting(ev);                // INSERT INTO posting (...) VALUES (...)
+             balanceService.apply(ev);
+         }
+         ack.acknowledge();                                     // offsets committed after the whole batch
+     }

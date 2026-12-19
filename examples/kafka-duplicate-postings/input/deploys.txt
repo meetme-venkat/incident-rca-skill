@@ -1,0 +1,7 @@
+# Deploy log, prod, 2026-11-12 (UTC). Fernhill Bank (fictional).
+2026-11-12 09:15:22  fx-rates-service        v4.2.1  -> v4.2.2   rolled out  (ok)
+2026-11-12 13:40:10  posting-consumer        v2.13.2 -> v2.14.0  started
+2026-11-12 13:46:51  posting-consumer        v2.14.0             rolled out 6/6 pods (ok)
+2026-11-12 13:58:30  payroll-batch-publisher job payroll-2026-11-12 published 91,412 transfer events to topic transfers.v1
+2026-11-12 15:20:05  posting-consumer        v2.14.0 -> v2.13.2  ROLLBACK started (by on-call)
+2026-11-12 15:24:40  posting-consumer        v2.13.2             rolled out 6/6 pods (ok)
